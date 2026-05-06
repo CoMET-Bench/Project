@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# Core
+# ---------------------------------------------------------------------------
+huggingface_hub
+datasets
+
+# ---------------------------------------------------------------------------
+# Closed-source model APIs (run_gpt.py, run_gemini.py)
+# ---------------------------------------------------------------------------
+openai
+google-genai
+opencv-python                # frame extraction in run_gpt.py
+# ffmpeg binary required for run_gemini.py --sample-fps
+#   macOS:  brew install ffmpeg
+#   Ubuntu: sudo apt install ffmpeg
+
+# ---------------------------------------------------------------------------
+# Open-source VLMs (run_qwen3vl.py, run_internvl.py)
+# ---------------------------------------------------------------------------
+# CUDA-enabled PyTorch must be installed first, following the official
+# instructions for your hardware: https://pytorch.org/get-started/
+transformers>=4.49
+accelerate
+sentencepiece
+einops
+timm
+torchvision
+pillow
+
+# Qwen3-VL helpers
+qwen-vl-utils[decord]
+
+# InternVL3.5 video sampling (decord is also brought in by qwen-vl-utils,
+# but listed explicitly here for clarity).
+decord
+
+# ---------------------------------------------------------------------------
+# Optional: lmms-eval
+# ---------------------------------------------------------------------------
+# If you would rather drive InternVL / Qwen3-VL through lmms-eval and only
+# convert its outputs with normalize_lmms_outputs.py, set up lmms-eval in a
+# separate environment per its official instructions:
+#   https://github.com/EvolvingLMMs-Lab/lmms-eval

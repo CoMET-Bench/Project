@@ -1,0 +1,22 @@
+# Generated output
+metrics_results.json
+
+# Downloaded dataset (large)
+data/
+videos/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# API keys
+.env
+
+# macOS
+.DS_Store
